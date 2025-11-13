@@ -1,0 +1,83 @@
+<form [formGroup]="form" class="form-container" (ngSubmit)="onSubmit()">
+
+    <h2>Student Registration</h2>
+    <p class="form-description">
+        Please fill out the form carefully. All fields marked with * are mandatory.
+    </p>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Samagra Id</mat-label>
+        <input matInput formControlName="samagraId" placeholder="Enter Samagra Id" required>
+        @if (form.get('samagraId')?.hasError('required')) {
+        <mat-error>Samagra Id is required</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="name" placeholder="Enter your full name" required>
+        @if (form.get('name')?.hasError('required')) {
+        <mat-error>Name is required</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Father's Name</mat-label>
+        <input matInput formControlName="fatherName" placeholder="Enter father's name" required>
+        <mat-error *ngIf="form.get('fatherName')?.hasError('required')">Father's Name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Date of Birth</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dob" placeholder="Select DOB" required>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="form.get('dob')?.hasError('required')">DOB is required</mat-error>
+    </mat-form-field>
+
+    <label class="label">Gender</label>
+    <mat-radio-group formControlName="gender" class="radio-group">
+        <mat-radio-button value="male">Male</mat-radio-button>
+        <mat-radio-button value="female">Female</mat-radio-button>
+        <mat-radio-button value="other">Other</mat-radio-button>
+    </mat-radio-group>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category" required>
+            <mat-option value="general">General</mat-option>
+            <mat-option value="obc">OBC</mat-option>
+            <mat-option value="sc">SC</mat-option>
+            <mat-option value="st">ST</mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.get('category')?.hasError('required')">Category is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="Enter your email">
+        <mat-error *ngIf="form.get('email')?.hasError('email')">Invalid email</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Mobile Number</mat-label>
+        <input matInput type="tel" formControlName="mobile" maxlength="10" placeholder="Enter mobile number">
+        <mat-error *ngIf="form.get('mobile')?.hasError('pattern')">Enter valid 10-digit number</mat-error>
+    </mat-form-field>
+
+    <mat-slide-toggle formControlName="isEkycDone">
+        Are you already eKYC done?
+    </mat-slide-toggle>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Submit</button>
+</form>
+
+
+@if (submitted()) {
+<mat-card class="result-card">
+    <mat-card-title>✅ Registration Data</mat-card-title>
+    <mat-card-content>
+        <pre>{{ form.value | json }}</pre>
+    </mat-card-content>
+</mat-card>
+}

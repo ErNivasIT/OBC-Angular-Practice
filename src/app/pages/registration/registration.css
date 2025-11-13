@@ -1,0 +1,28 @@
+ .form-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 60%;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background-color: #fff;
+    }
+    .radio-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .label {
+      font-weight: 500;
+    }
+    .result {
+      background: #f8f9fa;
+      padding: 1rem;
+      margin: 1rem auto;
+      max-width: 450px;
+      border-radius: 8px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+    }
+    
