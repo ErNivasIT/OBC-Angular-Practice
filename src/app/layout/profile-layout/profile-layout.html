@@ -1,44 +1,21 @@
-<mat-sidenav-container class="layout-container">
-    <mat-toolbar color="primary" class="top-toolbar">
-  <span class="logo">🎓 Student Portal</span>
+  <mat-toolbar color="primary" class="top-toolbar">
+    <span class="logo">🎓 Student Portal</span>
 
-  <nav class="nav-links">
-    <a mat-button routerLink="/profile" routerLinkActive="active">My Profile</a>
-    <a mat-button routerLink="/edit-profile" routerLinkActive="active">Edit Profile</a>
-    <a mat-button routerLink="/documents" routerLinkActive="active">Documents</a>
-    <a mat-button routerLink="/settings" routerLinkActive="active">Settings</a>
-  </nav>
+    <nav class="nav-links">
+      <a mat-button routerLink="/register" routerLinkActive="active">My Profile</a>
+      <a mat-button routerLink="/edit-profile" routerLinkActive="active">Edit Profile</a>
+      <a mat-button routerLink="/documents" routerLinkActive="active">Documents</a>
+      <a mat-button routerLink="/settings" routerLinkActive="active">Settings</a>
+    </nav>
 
-  <span class="spacer"></span>
+    <span class="spacer"></span>
 
-  <button mat-icon-button matTooltip="Notifications">
-    <mat-icon>notifications</mat-icon>
-  </button>
+    <button mat-icon-button matTooltip="Notifications">
+      <mat-icon>notifications</mat-icon>
+    </button>
 
-  <button mat-icon-button matTooltip="Logout">
-    <mat-icon>logout</mat-icon>
-  </button>
-</mat-toolbar>
-
-    <mat-sidenav-content>
-      <mat-toolbar color="primary" class="toolbar">
-        <button mat-icon-button (click)="sidenav.toggle()" class="menu-btn">
-          <mat-icon>menu</mat-icon>
-        </button>
-
-        <span class="title">Student Portal</span>
-        <span class="spacer"></span>
-
-        <button mat-icon-button>
-          <mat-icon>notifications</mat-icon>
-        </button>
-        <button mat-icon-button>
-          <mat-icon>logout</mat-icon>
-        </button>
-      </mat-toolbar>
-
-      <div class="content">
-        <router-outlet></router-outlet>
-      </div>
-    </mat-sidenav-content>
-  </mat-sidenav-container>
+    <button mat-icon-button matTooltip="Logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+  <router-outlet></router-outlet>

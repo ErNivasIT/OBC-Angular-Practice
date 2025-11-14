@@ -6,6 +6,7 @@ export const routes: Routes = [
     {
         path: '', component: ProfileLayout,
         children: [
-            { path: '', component: Registration },
+            { path: 'register', component: Registration },
+        ]
     }
 ];

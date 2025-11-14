@@ -10,9 +10,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-profile-layout',
-  imports: [    CommonModule,
+  imports: [CommonModule,
     RouterModule,
-    RouterOutlet,
     MatToolbarModule,
     MatButtonModule,
     MatIconModule,
